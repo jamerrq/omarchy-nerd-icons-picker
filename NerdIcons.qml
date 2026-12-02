@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "NerdIconSearch.js" as NerdIconSearch
 
@@ -26,23 +26,23 @@ Item {
   property var icons: []
   property var filteredIcons: []
 
-  property color background: Color.menu.background
-  property color foreground: Color.menu.text
-  property color border: Color.menu.border
-  property var borderSpec: Border.surfaceSpec("menu", "border", border, Math.max(1, Style.space(2)))
-  property color scrim: Color.menu.scrim
-  property color selectedBackground: Color.menu.selectedBackground
-  property color selectedText: Color.menu.selectedText
-  readonly property int cornerRadius: Style.cornerRadius
-  property string fontFamily: Style.font.menuFamily
-  property int contentMargin: Style.spacing.panelPadding
-  property int headerHeight: Math.max(Style.space(34), Style.font.title + Style.spacing.controlPaddingY * 2)
-  property int contentSpacing: Style.spacing.md
-  property int cardWidth: Math.min(Style.space(420), panel.width - Style.gapsOut * 2)
-  property int cardHeight: Math.min(Style.space(520), panel.height - Style.gapsOut * 2)
+  property color background: Commons.Color.menu.background
+  property color foreground: Commons.Color.menu.text
+  property color border: Commons.Color.menu.border
+  property var borderSpec: Commons.Border.surfaceSpec("menu", "border", border, Math.max(1, Commons.Style.space(2)))
+  property color scrim: Commons.Color.menu.scrim
+  property color selectedBackground: Commons.Color.menu.selectedBackground
+  property color selectedText: Commons.Color.menu.selectedText
+  readonly property int cornerRadius: Commons.Style.cornerRadius
+  property string fontFamily: Commons.Style.font.menuFamily
+  property int contentMargin: Commons.Style.spacing.panelPadding
+  property int headerHeight: Math.max(Commons.Style.space(34), Commons.Style.font.title + Commons.Style.spacing.controlPaddingY * 2)
+  property int contentSpacing: Commons.Style.spacing.md
+  property int cardWidth: Math.min(Commons.Style.space(420), panel.width - Commons.Style.gapsOut * 2)
+  property int cardHeight: Math.min(Commons.Style.space(520), panel.height - Commons.Style.gapsOut * 2)
 
-  property int cellWidth: Math.max(Style.space(44), Style.font.display + Style.spacing.md)
-  property int cellHeight: Math.max(Style.space(44), Style.font.display + Style.spacing.md)
+  property int cellWidth: Math.max(Commons.Style.space(44), Commons.Style.font.display + Commons.Style.spacing.md)
+  property int cellHeight: Math.max(Commons.Style.space(44), Commons.Style.font.display + Commons.Style.spacing.md)
   property int columns: Math.floor((cardWidth - contentMargin * 2) / cellWidth)
 
   function open(payloadJson) {
@@ -198,8 +198,8 @@ Item {
             if (root.filterText) root.setFilter("")
             else root.dismiss()
             event.accepted = true
-          } else if (Util.editsFilter(event, root.filterText)) {
-            root.setFilter(Util.editedFilter(event, root.filterText))
+          } else if (Commons.Util.editsFilter(event, root.filterText)) {
+            root.setFilter(Commons.Util.editedFilter(event, root.filterText))
             event.accepted = true
           } else if (event.key === Qt.Key_Left) {
             root.select(-1)
@@ -253,7 +253,7 @@ Item {
             color: root.foreground
             opacity: root.filterText ? 1 : 0.58
             font.family: root.fontFamily
-            font.pixelSize: Style.font.heading
+            font.pixelSize: Commons.Style.font.heading
             elide: Text.ElideRight
           }
         }
@@ -289,7 +289,7 @@ Item {
                 text: parent.icon
                 color: parent.hasCursor ? root.selectedText : root.foreground
                 font.family: root.fontFamily
-                font.pixelSize: Style.font.display
+                font.pixelSize: Commons.Style.font.display
                 anchors.centerIn: parent
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -315,7 +315,7 @@ Item {
 
           Column {
             anchors.centerIn: parent
-            spacing: Style.space(8)
+            spacing: Commons.Style.space(8)
             visible: displayModel.count === 0
 
             Text {
@@ -323,7 +323,7 @@ Item {
               color: root.selectedText
               opacity: 0.8
               font.family: root.fontFamily
-              font.pixelSize: Style.font.displayLarge
+              font.pixelSize: Commons.Style.font.displayLarge
               horizontalAlignment: Text.AlignHCenter
               width: parent.width
             }
@@ -334,7 +334,7 @@ Item {
               color: root.foreground
               opacity: 0.7
               font.family: root.fontFamily
-              font.pixelSize: Style.font.title
+              font.pixelSize: Commons.Style.font.title
               horizontalAlignment: Text.AlignHCenter
               width: parent.width
             }
