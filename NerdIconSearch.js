@@ -41,9 +41,15 @@ function filterNerdIcons(icons, query, limit) {
   return out
 }
 
-function filterNerdicons(icons, query, limit) { return filterNerdIcons(icons, query, limit) }
-function filterNerd_icons(icons, query, limit) { return filterNerdIcons(icons, query, limit) }
-function filterIcons(icons, query, limit) { return filterNerdIcons(icons, query, limit) }
+function filterNerdicons(icons, query, limit) {
+  return filterNerdIcons(icons, query, limit)
+}
+function filterNerd_icons(icons, query, limit) {
+  return filterNerdIcons(icons, query, limit)
+}
+function filterIcons(icons, query, limit) {
+  return filterNerdIcons(icons, query, limit)
+}
 
 if (typeof module !== "undefined") {
   module.exports = {
