@@ -52,9 +52,9 @@ Missing files and invalid or unknown values fall back to the defaults.
 
 ## Screenshots
 
-![Open state](assets/screenshots/screenshot-2026-11-29_23-44-43.png)
+![Open picker](assets/screenshots/screenshot-2026-12-25_00-48-39.png)
 
-![Filtered](assets/screenshots/screenshot-2026-11-29_23-45-38.png)
+![Filtering](assets/screenshots/screenshot-2026-12-25_00-50-04.png)
 
 ## Changelog
 
